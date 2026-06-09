@@ -27,6 +27,63 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
+    // Mengatur tahun copyright secara otomatis
+    var currentYear = document.querySelector("#current-year");
+
+    if (currentYear) {
+        currentYear.textContent = new Date().getFullYear();
+    }
+
+    // Mengambil elemen yang akan diberi animasi saat scroll
+    var revealElements = document.querySelectorAll(".section, .card, .contact-box, .detail-container");
+
+    // Menambahkan class reveal pada elemen yang dipilih
+    revealElements.forEach(function (element) {
+        element.classList.add("reveal");
+    });
+
+    // Menampilkan elemen saat masuk ke area layar
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+            }
+        });
+    }, {
+        threshold: 0.15
+    });
+
+    // Mengamati setiap elemen yang akan dianimasikan
+    revealElements.forEach(function (element) {
+        observer.observe(element);
+    });
+
+    // Mengatur efek active menu sesuai section yang sedang terlihat
+    var pageSections = document.querySelectorAll("section[id]");
+
+    window.addEventListener("scroll", function () {
+        var activeId = "";
+
+        pageSections.forEach(function (section) {
+            var sectionTop = section.offsetTop - 140;
+
+            if (window.scrollY >= sectionTop) {
+                activeId = section.getAttribute("id");
+            }
+        });
+
+        menuLinks.forEach(function (link) {
+            link.classList.remove("active");
+
+            if (link.getAttribute("href") === "#" + activeId) {
+                link.classList.add("active");
+            }
+        });
+    });
+
+    // Menjalankan pengecekan active menu saat halaman pertama kali dibuka
+    window.dispatchEvent(new Event("scroll"));
+
     // Mengambil semua tombol Hubungi Kami
     var contactButtons = document.querySelectorAll(".button[href*='wa.me']");
 
